@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: lms-pro-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lms_db
+    username: postgres
+    password: Salomkaroch1
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  # Disable Liquibase - use Hibernate DDL auto instead
+  liquibase:
+    enabled: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+jwt:
+  secret: mySecretKey1234567890123456789012345678901234567890
+  access-token-expire: 3600000
+  refresh-token-expire: 86400000
+
+logging:
+  level:
+    root: info
+    uz.said.lmsproservice: debug
+    org.springframework.security: debug
+    org.hibernate.SQL: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
